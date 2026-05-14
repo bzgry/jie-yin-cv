@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jie Yin — CV</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f9f9f7;
+      --surface: #ffffff;
+      --accent: #2563eb;
+      --accent-light: #eff6ff;
+      --text: #1a1a1a;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --max: 780px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+    nav .inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+    }
+    nav .logo { font-weight: 700; font-size: 16px; color: var(--text); text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 28px; }
+    nav ul a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.15s;
+    }
+    nav ul a:hover { color: var(--accent); }
+
+    /* ── LAYOUT ── */
+    .page { max-width: var(--max); margin: 0 auto; padding: 0 24px 80px; }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 60px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 { font-size: 38px; font-weight: 800; letter-spacing: -0.5px; }
+    .hero .subtitle {
+      margin-top: 6px;
+      font-size: 16px;
+      color: var(--muted);
+    }
+    .contact-row {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+    }
+    .contact-row a, .contact-row span {
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .contact-row a:hover { color: var(--accent); }
+    .contact-row .icon { font-style: normal; font-size: 14px; }
+
+    /* ── SECTIONS ── */
+    section { padding-top: 48px; }
+    section h2 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent-light);
+    }
+
+    /* ── CARDS ── */
+    .card { margin-bottom: 28px; }
+    .card:last-child { margin-bottom: 0; }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .card-header .org { font-weight: 700; font-size: 16px; }
+    .card-header .date {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .card .role {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 2px;
+    }
+    .card .sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .card ul {
+      margin-top: 10px;
+      padding-left: 18px;
+    }
+    .card ul li {
+      font-size: 14px;
+      margin-bottom: 5px;
+      color: #374151;
+    }
+
+    /* ── SKILLS GRID ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .skill-group h3 {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    /* ── VOLUNTEER ── */
+    .volunteer-list { list-style: none; }
+    .volunteer-list li {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      color: #374151;
+    }
+    .volunteer-list li:last-child { border-bottom: none; }
+    .volunteer-list .vdate { color: var(--muted); font-size: 13px; }
+
+    /* ── PRINT ── */
+    @media print {
+      nav { display: none; }
+      .hero { padding-top: 0; }
+      body { background: white; }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 28px; }
+      nav ul { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <a class="logo" href="#">Jie Yin</a>
+    <ul>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#skills">Skills</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>YIN, Jie</h1>
+    <p class="subtitle">M.S. Mathematics · Data Analysis · ML / NLP</p>
+    <div class="contact-row">
+      <a href="tel:+14093543447"><em class="icon">📞</em>+1 409-354-3447</a>
+      <a href="mailto:yinj41956@gmail.com"><em class="icon">✉</em>yinj41956@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jie-yin-7b1181254/" target="_blank"><em class="icon">🔗</em>LinkedIn</a>
+      <span><em class="icon">📍</em>Houston, TX 77054</span>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <h2>Education</h2>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="org">University of Houston</span>
+        <span class="date">Aug 2022 – Dec 2025</span>
+      </div>
+      <p class="sub">Master of Science — Mathematics &nbsp;·&nbsp; GPA 3.6 / 4.0</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="org">Huazhong University of Science and Technology</span>
+        <span class="date">Sep 2017 – Jun 2021</span>
+      </div>
+      <p class="sub">Bachelor of Engineering — Electronics and Information Engineering &nbsp;·&nbsp; GPA 3.27 / 4.0</p>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="org">Visual1st</span>
+        <span class="date">Mar 2026 – Sep 2026</span>
+      </div>
+      <p class="role">Developer Intern</p>
+      <ul>
+        <li>Generated audios and videos using Large Language Models (LLM).</li>
+        <li>Conducted data preparation, experimentation, and testing for audio/video generation pipelines.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="org">University of Houston — Department of Mathematics</span>
+        <span class="date">Aug 2022 – Dec 2025</span>
+      </div>
+      <p class="role">Teaching Assistant</p>
+      <ul>
+        <li>Helped undergraduate students with Calculus 1–3, Linear Algebra, and Probability.</li>
+        <li>Graded homework assignments and examinations across multiple mathematics courses.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="org">Wavetronix</span>
+        <span class="date">Jun 2023 – Aug 2023</span>
+      </div>
+      <p class="role">Data Analysis Assistant</p>
+      <ul>
+        <li>Identified system errors by comparing traffic videos with software output.</li>
+        <li>Classified error types and reported summarized findings to engineers.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="org">Shanghai Pudong Development Bank, Wuhan Branch</span>
+        <span class="date">Jun 2021 – Sep 2021</span>
+      </div>
+      <p class="role">Investment Department Intern, Full-time</p>
+      <ul>
+        <li>Participated in a bond project, responsible for information checking and organizing.</li>
+        <li>Coordinated with multiple departments for daily banking operations.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <h2>Research</h2>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="org">Teaching Style Recognition Tool Based on Audio</span>
+        <span class="date">Feb 2021 – Jun 2021</span>
+      </div>
+      <p class="role">Independent Research — Graduation Dissertation</p>
+      <ul>
+        <li>Developed a Teaching Style Recognition Tool leveraging NLP and machine learning classifiers.</li>
+        <li>Implemented PCA in Python to extract acoustic features (tone, loudness, timbre) without using openSMILE.</li>
+        <li>Employed a Multi-Layer Perceptron (MLP) to analyze the combined text and audio feature matrix.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="org">Transmission Speed of Sound Wave Under Different Atmospheric Conditions</span>
+        <span class="date">Jul 2019 – Aug 2019</span>
+      </div>
+      <p class="role">Research Assistant — Huazhong University of Science and Technology</p>
+      <ul>
+        <li>Applied quantitative reasoning and statistical analysis to evaluate experimental results.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="org">12th National University Students Electrical Mathematical Modeling Competition</span>
+        <span class="date">May 2019 – Jun 2019</span>
+      </div>
+      <p class="role">China Electrical Engineering Society Cup</p>
+      <ul>
+        <li>Solved complex mathematical modeling problems under competition conditions across calculus, probability, and statistics.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Programming</h3>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">C</span>
+          <span class="tag">LaTeX</span>
+          <span class="tag">RStudio</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>ML / AI</h3>
+        <div class="tags">
+          <span class="tag">NLP</span>
+          <span class="tag">PCA</span>
+          <span class="tag">MLP</span>
+          <span class="tag">LLM</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Mathematics</h3>
+        <div class="tags">
+          <span class="tag">Calculus</span>
+          <span class="tag">Linear Algebra</span>
+          <span class="tag">Probability</span>
+          <span class="tag">Statistics</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <div class="tags">
+          <span class="tag">English (IELTS 7.0)</span>
+          <span class="tag">Chinese (Native)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOLUNTEER -->
+  <section id="volunteer">
+    <h2>Volunteer</h2>
+    <ul class="volunteer-list">
+      <li>
+        <span>23rd China University Basketball League</span>
+        <span class="vdate">May 2021</span>
+      </li>
+      <li>
+        <span>7th CISM Military World Games</span>
+        <span class="vdate">Sep 2019</span>
+      </li>
+    </ul>
+  </section>
+
+</div>
+
+</body>
+</html>
